@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RDiscord</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="login" class="login">
+    <form id="login-form" class="login-card">
+      <h1>RDiscord</h1>
+      <p>Pick a username to jump in.</p>
+      <input id="username" maxlength="24" placeholder="Username" autocomplete="off" autofocus />
+      <button type="submit" id="continue-btn">Continue</button>
+
+      <!-- Desktop app only -->
+      <div id="desktop-join" class="desktop-join hidden">
+        <div class="join-label">On your network</div>
+        <ul id="host-list"></ul>
+        <button type="button" id="host-btn" class="secondary">Host on this computer</button>
+        <div class="manual">
+          <input id="manual-addr" placeholder="Or type an address, e.g. 192.168.1.20" autocomplete="off" />
+          <button type="button" id="manual-join">Join</button>
+        </div>
+      </div>
+      <div id="login-error" class="error"></div>
+    </form>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="app hidden">
+    <nav id="server-list" class="servers"></nav>
+
+    <aside class="channels">
+      <header id="server-name" class="pane-header"></header>
+      <div class="channel-scroll">
+        <div class="channel-section">
+          <span>Text channels</span>
+          <button id="add-channel" title="Create text channel">+</button>
+        </div>
+        <ul id="channel-list"></ul>
+        <div class="channel-section">
+          <span>Voice channels</span>
+          <button id="add-voice" title="Create voice channel">+</button>
+        </div>
+        <ul id="voice-list"></ul>
+      </div>
+      <div id="voice-bar" class="voice-bar hidden">
+        <div>
+          <div class="voice-status">Voice connected</div>
+          <div id="voice-where" class="voice-where"></div>
+        </div>
+        <div class="voice-buttons">
+          <button id="voice-mute" title="Mute">🎤</button>
+          <button id="voice-leave" title="Disconnect">✕</button>
+        </div>
+      </div>
+      <footer class="me">
+        <span class="avatar" id="me-avatar"></span>
+        <div class="me-text">
+          <div id="me-name"></div>
+          <div id="me-host" class="me-host"></div>
+        </div>
+      </footer>
+      <div id="audio-sinks" class="hidden"></div>
+    </aside>
+
+    <main class="chat">
+      <header class="pane-header"># <span id="channel-name"></span></header>
+      <div id="messages" class="messages"></div>
+      <div id="typing" class="typing"></div>
+      <form id="message-form" class="composer">
+        <input id="message-input" maxlength="2000" autocomplete="off" />
+      </form>
+    </main>
+
+    <aside class="members">
+      <header class="pane-header">Online</header>
+      <ul id="user-list"></ul>
+    </aside>
+  </div>
+
+  <script src="vendor/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
